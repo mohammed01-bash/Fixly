@@ -1,0 +1,25 @@
+# Secrets / environnement
+.env
+.env.*
+!.env.example
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Logs & fichiers temporaires
+*.log
+npm-debug.log*
+*.tmp
+*.temp
+*.swp
+*~
+.cache/
+tmp/
+
+# Éditeurs / outils
+.vscode/
+.idea/
+.vercel/
+.netlify/
+node_modules/

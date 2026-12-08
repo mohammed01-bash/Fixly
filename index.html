@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixly — Tous les services, près de chez vous</title>
+
+
+    <link rel="preconnect" href="https://wctihghfouukjrokzhwi.supabase.co" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta name="theme-color" content="#060918">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="missions.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Playfair+Display:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="scroll-indicator" id="scrollIndicator"></div>
+
+<div id="ambientToolStage" aria-hidden="true">
+    <svg class="ambient-defs" width="0" height="0" focusable="false">
+        <defs>
+            <linearGradient id="ambientStroke" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="92" y2="92">
+                <stop offset="0" stop-color="#14C0BB"/>
+                <stop offset="1" stop-color="#8B5CF6"/>
+            </linearGradient>
+        </defs>
+    </svg>
+    <div class="ambient-tool" data-tool="hero"><svg viewBox="0 0 100 100" focusable="false">
+        <circle cx="50" cy="50" r="44" stroke-dasharray="2 5"/>
+        <path d="M58 8 L24 56 H47 L41 92 L77 40 H54 L62 8 Z"/>
+        <path d="M14 30 l7 4 M86 70 l-7 -4 M80 18 l-5 6 M20 82 l5 -6"/>
+    </svg></div>
+    <div class="ambient-tool" data-tool="services"><svg viewBox="0 0 100 100" focusable="false">
+        <rect x="17" y="20" width="66" height="45" rx="4"/>
+        <rect x="23" y="26" width="54" height="33" rx="2"/>
+        <path d="M7 71 H93 L87 81 H13 Z M43 76 H57"/>
+        <path d="M36 37 l-6 5.5 6 5.5 M64 37 l6 5.5 -6 5.5 M53.5 34 l-7 17"/>
+    </svg></div>
+    <div class="ambient-tool" data-tool="prestataires"><svg viewBox="0 0 100 100" focusable="false">
+        <g transform="rotate(45 50 50)">
+            <path d="M44 9.2 V22 H56 V9.2 A16 16 0 0 1 55 39.2 V86 A5 5 0 0 1 45 86 V39.2 A16 16 0 0 1 44 9.2 Z"/>
+            <circle cx="50" cy="80" r="2.5"/>
+            <path d="M50 46 V70"/>
+        </g>
+    </svg></div>
+    <div class="ambient-tool" data-tool="missions"><svg viewBox="0 0 100 100" focusable="false">
+        <path d="M50 6 C65 19 69 40 64 66 H36 C31 40 35 19 50 6 Z"/>
+        <circle cx="50" cy="35" r="7"/>
+        <path d="M36.5 50 L24 63 L26 77 L37 69 M63.5 50 L76 63 L74 77 L63 69"/>
+        <path d="M43 70 Q50 98 57 70 M50 72 V84"/>
+    </svg></div>
+    <div class="ambient-tool" data-tool="how-it-works"><svg viewBox="0 0 100 100" focusable="false">
+        <path d="M81.5 44.5 L89.8 46 L89.8 54 L81.5 55.5 A32 32 0 0 1 78.7 64.1 L84.6 70.1 L79.8 76.6 L72.3 73 A32 32 0 0 1 65 78.3 L66.1 86.6 L58.5 89.1 L54.5 81.7 A32 32 0 0 1 45.5 81.7 L41.5 89.1 L33.9 86.6 L35 78.3 A32 32 0 0 1 27.7 73 L20.2 76.6 L15.4 70.1 L21.3 64.1 A32 32 0 0 1 18.5 55.5 L10.2 54 L10.2 46 L18.5 44.5 A32 32 0 0 1 21.3 35.9 L15.4 29.9 L20.2 23.4 L27.7 27 A32 32 0 0 1 35 21.7 L33.9 13.4 L41.5 10.9 L45.5 18.3 A32 32 0 0 1 54.5 18.3 L58.5 10.9 L66.1 13.4 L65 21.7 A32 32 0 0 1 72.3 27 L79.8 23.4 L84.6 29.9 L78.7 35.9 A32 32 0 0 1 81.5 44.5 Z"/>
+        <circle cx="50" cy="50" r="20"/>
+        <circle cx="50" cy="50" r="9"/>
+    </svg></div>
+    <div class="ambient-tool" data-tool="reviews"><svg viewBox="0 0 100 100" focusable="false">
+        <path d="M50 7 L83 19 V45 C83 68 69 84 50 93 C31 84 17 68 17 45 V19 Z"/>
+        <path d="M50 14 L76 23.5 V45 C76 63 65 76 50 84 C35 76 24 63 24 45 V23.5 Z" stroke-dasharray="2 4"/>
+        <path d="M50 31 L54 41.5 L65.2 42.1 L56.5 49.1 L59.4 59.9 L50 53.8 L40.6 59.9 L43.5 49.1 L34.8 42.1 L46 41.5 Z"/>
+        <path d="M41 70 l6 5 12 -10"/>
+    </svg></div>
+</div>
+
+<nav class="nav-morph fixed top-0 left-0 right-0 z-50" id="navbar">
+    <div class="nav-inner max-w-7xl mx-auto">
+        <a href="#hero" class="nav-brand" data-nav-flip="scale" aria-label="Fixly — accueil">
+            <span class="brand-badge" aria-hidden="true"><i class="fas fa-bolt"></i></span>
+            <span class="brand-word">Fix<span class="brand-accent">ly</span></span>
+        </a>
+        <div class="nav-links" data-nav-flip>
+            <a href="#services" class="nav-link">Services</a>
+            <a href="#prestataires" class="nav-link">Prestataires</a>
+            <a href="#missionsSection" class="nav-link">Missions</a>
+            <a href="#temoignages" class="nav-link">Avis</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+        <div class="nav-auth flex items-center gap-3" id="authContainer" data-nav-flip>
+            <button class="btn-secondary hidden sm:block" style="padding:10px 20px;font-size:.85rem;" onclick="window.openModal('login')">Connexion</button>
+            <button class="btn-primary" id="btnInscrire" style="padding:10px 20px;font-size:.85rem;" onclick="window.openModal('register')"><span>S'inscrire</span></button>
+        </div>
+        <button class="nav-burger" type="button" onclick="toggleMobileMenu()" aria-label="Ouvrir le menu" data-nav-flip><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="nav-mobile-menu overflow-hidden transition-all duration-500" id="mobileMenu" style="max-height:0;">
+        <div class="px-6 pb-4 pt-4 flex flex-col gap-1">
+            <a href="#services" class="nav-mobile-link" onclick="toggleMobileMenu()">Services</a>
+            <a href="#prestataires" class="nav-mobile-link" onclick="toggleMobileMenu()">Prestataires</a>
+            <a href="#missionsSection" class="nav-mobile-link" onclick="toggleMobileMenu()">Missions</a>
+            <a href="#temoignages" class="nav-mobile-link" onclick="toggleMobileMenu()">Avis</a>
+            <a href="#contact" class="nav-mobile-link" onclick="toggleMobileMenu()">Contact</a>
+        </div>
+    </div>
+</nav>
+
+<header class="relative min-h-[85vh] flex items-center justify-center pt-20 pb-20" id="hero" data-ambient="hero" style="margin-top:var(--nav-h);">
+    <div class="hero-ambient" aria-hidden="true">
+        <div class="hero-orb hero-orb-violet"></div>
+        <div class="hero-orb hero-orb-cyan"></div>
+        <div class="hero-grid"></div>
+        <div class="hero-floor"></div>
+        <div class="hero-horizon"></div>
+    </div>
+    <div class="max-w-4xl mx-auto px-6 relative z-10 w-full text-center flex flex-col items-center">
+        <div class="reveal inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6 bg-white border border-gray-200 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-[#14C0BB] animate-pulse"></span>
+            <span class="text-xs font-semibold text-gray-700 uppercase tracking-wider">Tous corps d'état — 50+ métiers</span>
+        </div>
+        <h1 class="reveal text-5xl md:text-6xl font-black mb-6 tracking-tight text-gray-900 leading-tight" style="transition-delay:.08s;">
+            Trouvez le bon pro,<br><span class="text-[#14C0BB] text-glow-gradient">en un clin d'œil.</span>
+        </h1>
+        <p class="reveal text-lg mb-10 text-gray-600 max-w-2xl mx-auto" style="line-height:1.7; transition-delay:.16s;">
+            De la plomberie au développement web, connectez-vous avec des experts locaux vérifiés. Simplifiez vos projets dès aujourd'hui.
+        </p>
+        <div class="reveal w-full bg-white p-2 rounded-2xl shadow-xl border border-gray-100 flex flex-col sm:flex-row items-stretch gap-2 mb-6" style="transition-delay:.24s;">
+            <div class="flex items-center gap-3 flex-1 px-4 py-2">
+                <i class="fas fa-search text-gray-400"></i>
+                <input type="text" class="w-full bg-transparent border-none outline-none text-gray-900 placeholder-gray-400 text-lg" placeholder="Quel service cherchez-vous ?" id="searchInput">
+            </div>
+            <label class="search-location flex items-center gap-2 px-4 py-2 sm:border-l border-t sm:border-t-0 border-gray-100 sm:w-56" for="searchLocation">
+                <i class="fas fa-map-marker-alt text-[#14C0BB]" aria-hidden="true"></i>
+                <select id="searchLocation" aria-label="Filtrer par wilaya">
+                    <option value="">Toutes les wilayas</option>
+                </select>
+            </label>
+            <button class="bg-[#14C0BB] text-white font-bold text-base px-8 py-4 rounded-xl hover:bg-[#0FA39E] transition-all transform hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-2" onclick="handleSearch()">
+                <span>Rechercher</span>
+            </button>
+        </div>
+        <div class="reveal flex flex-wrap items-center justify-center gap-3 text-sm text-gray-600" style="transition-delay:.32s;">
+            <span class=" text-[#14C0BB]">Populaire :</span>
+            <span class="cursor-pointer font-medium px-3 py-1 bg-white border border-gray-200 rounded-full hover:border-[#14C0BB] hover:text-[#14C0BB] transition-colors shadow-sm" onclick="setSearch('Jardinage')">Jardinage</span>
+            <span class="cursor-pointer font-medium px-3 py-1 bg-white border border-gray-200 rounded-full hover:border-[#14C0BB] hover:text-[#14C0BB] transition-colors shadow-sm" onclick="setSearch('Plomberie')">Plomberie</span>
+            <span class="cursor-pointer font-medium px-3 py-1 bg-white border border-gray-200 rounded-full hover:border-[#14C0BB] hover:text-[#14C0BB] transition-colors shadow-sm" onclick="setSearch('Développeur')">Dev Next.js</span>
+            <span class="cursor-pointer font-medium px-3 py-1 bg-white border border-gray-200 rounded-full hover:border-[#14C0BB] hover:text-[#14C0BB] transition-colors shadow-sm" onclick="setSearch('Chef')">Chef Traiteur</span>
+        </div>
+    </div>
+</header>
+
+<section id="services" class="section-breath relative bg-white" data-ambient="services">
+    <div class="flex justify-center mt-10 reveal">
+            <button class="btn-secondary text-sm flex items-center gap-2" style="padding: 12px 24px; border-radius: 12px;" onclick="window.showAllCategories()">
+                <i class="fas fa-th-large text-[#14C0BB]"></i>
+                <span>Voir tous les services</span>
+            </button>
+        </div>
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                 <h2 class="reveal-left text-3xl md:text-4xl font-black text-gray-900" style="transition-delay:.06s;">Explorez nos services</h2>
+            </div>
+            <p class="reveal-right text-sm text-gray-500 max-w-sm">Trouvez le professionnel qualifié pour chaque besoin, du petit bricolage aux grands chantiers.</p>
+        </div>
+        <div class="carousel-wrap reveal" style="transition-delay:.15s">
+            <div class="carousel-fade-left bg-gradient-to-r from-white to-transparent"></div>
+            <div class="carousel-fade-right bg-gradient-to-l from-white to-transparent"></div>
+            <div class="carousel-outer bg-white border-y-0">
+                <div class="carousel-track" id="servicesGrid"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="prestataires" class="section-breath relative section-alt" data-ambient="prestataires">
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span class="reveal-left inline-block text-xs font-bold tracking-widest uppercase mb-3 text-gray-500">Talents vérifiés</span>
+                <h2 class="reveal-left text-3xl md:text-4xl font-black text-gray-900" style="transition-delay:.06s;">Nos meilleurs prestataires</h2>
+            </div>
+            <p class="reveal-right text-sm text-gray-500 max-w-sm">Chaque profil est vérifié : compétences, assurances et avis authentiques.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6" id="profilesGrid"></div>
+
+        <div class="flex justify-center mt-12 reveal">
+            <button class="btn-secondary text-sm flex items-center gap-2" style="padding: 12px 24px; border-radius: 12px;" onclick="window.showAllTopPros()">
+                <i class="fas fa-medal text-orange-400"></i>
+                <span>Afficher tous nos meilleurs prestataires</span>
+            </button>
+        </div>
+
+    </div>
+</section>
+<section id="missionsSection" class="section-breath relative bg-white" data-ambient="missions">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+            <div>
+                <span class="reveal-left inline-block text-xs font-bold tracking-widest uppercase mb-3 text-gray-500">Appels d'offres</span>
+                <h2 class="reveal-left text-3xl md:text-4xl font-black text-gray-900" style="transition-delay:.06s;">Missions ouvertes</h2>
+                <p class="reveal-left text-sm text-gray-500 max-w-md mt-2" style="transition-delay:.1s;">Décrivez votre projet et recevez des devis de prestataires qualifiés, ou postulez aux missions publiées.</p>
+            </div>
+            <button class="btn-primary reveal-right flex items-center gap-2" style="padding: 12px 24px; border-radius: 12px;" onclick="window.openCreateMissionModal()">
+                <i class="fas fa-plus"></i>
+                <span>Publier une mission</span>
+            </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-8">
+            <select id="missionFilterCat" class="form-input sm:max-w-xs">
+                <option value="">Toutes les catégories</option>
+            </select>
+            <select id="missionFilterMode" class="form-input sm:max-w-xs">
+                <option value="">Tous les modes de travail</option>
+                <option value="sur_place">Sur place</option>
+                <option value="a_distance">À distance</option>
+            </select>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="missionsGrid"></div>
+    </div>
+</section>
+
+<style>
+    .hiw-stage { display: grid; }
+    .hiw-panel { grid-area: 1 / 1; opacity: 0; transform: translateY(12px) scale(.98); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+    .hiw-panel.active { opacity: 1; transform: none; pointer-events: auto; }
+    .hiw-step { border: 1px solid transparent; transition: opacity .7s ease, transform .7s ease, background-color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+    .hiw-step:hover { background-color: rgba(20, 192, 187, .04); }
+    .hiw-step.active { background-color: rgba(20, 192, 187, .06); border-color: rgba(20, 192, 187, .3); box-shadow: 0 6px 20px -10px rgba(20, 192, 187, .45); }
+    .hiw-dot { width: 10px; height: 10px; border-radius: 9999px; background: #E5E7EB; transition: background-color .3s ease, box-shadow .3s ease; flex-shrink: 0; margin-top: 8px; margin-left: auto; }
+    .hiw-step.active .hiw-dot { background: #14C0BB; box-shadow: 0 0 0 4px rgba(20, 192, 187, .18); }
+    .hiw-pill { width: 8px; height: 8px; border-radius: 9999px; background: #D1D5DB; transition: all .3s ease; cursor: pointer; }
+    .hiw-pill.active { width: 24px; background: #14C0BB; }
+</style>
+<section class="section-breath relative bg-white" id="commentCaMarche" data-ambient="how-it-works">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+            <div class="reveal-left rounded-3xl border border-gray-100 shadow-xl p-6 sm:p-8 bg-gradient-to-br from-white via-white to-[#14C0BB]/5">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-red-300"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-300"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-300"></span>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-semibold text-gray-400">
+                        <div class="w-6 h-6 rounded-lg bg-[#14C0BB] flex items-center justify-center"><i class="fas fa-bolt text-white text-[10px]"></i></div>
+                        app.fixly.dz
+                    </div>
+                </div>
+
+                <div class="hiw-stage min-h-[330px]">
+
+                    <div class="hiw-panel active" data-hiw-panel="1">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3">Étape 01 · Mission publiée</div>
+                        <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+                            <div class="flex items-start justify-between gap-3">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-teal-50 text-[#14C0BB] rounded-lg text-[11px] font-bold"><i class="fas fa-code"></i> Développement Web</span>
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-teal-50 text-[#14C0BB] border border-teal-100 rounded-lg text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-[#14C0BB] animate-pulse"></span> Ouverte</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-950 text-base mb-1">Développement site vitrine & SEO</h4>
+                                <p class="text-xs text-gray-500 leading-relaxed">Site de 5 pages pour un restaurant, responsive, avec référencement local et formulaire de réservation.</p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2 text-xs text-gray-500">
+                                <div><i class="fas fa-location-dot mr-1 text-[#14C0BB]"></i>Alger / À distance</div>
+                                <div class="text-right"><i class="far fa-calendar mr-1 text-[#14C0BB]"></i>Avant le 20 janv.</div>
+                            </div>
+                            <div class="flex items-center justify-between border-t border-gray-50 pt-3">
+                                <span class="text-xs text-gray-400">Budget</span>
+                                <span class="text-lg font-black text-gray-900">25 000 DZD</span>
+                            </div>
+                            <div class="w-full py-2.5 bg-[#14C0BB] text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-sm select-none">
+                                <i class="fas fa-inbox"></i> Voir les offres
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hiw-panel" data-hiw-panel="2">
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Étape 02 · Devis reçus</div>
+                            <span class="px-2.5 py-1 bg-blue-50 text-blue-600 rounded-lg text-[11px] font-bold">2 devis reçus</span>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-full bg-[#14C0BB] text-white font-bold flex items-center justify-center flex-shrink-0">YK</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sm text-gray-900 truncate">Yanis K.</span>
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-teal-50 text-[#14C0BB] rounded-md text-[10px] font-bold"><i class="fas fa-circle-check"></i> Vérifié</span>
+                                    </div>
+                                    <div class="text-[11px] text-gray-400"><span class="text-orange-400 font-bold">4.9 ★</span> · Développeur web</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-black text-gray-900">22 000 DZD</div>
+                                    <div class="text-[11px] text-gray-400">4 jours</div>
+                                </div>
+                            </div>
+                            <div class="bg-white border border-gray-100 rounded-2xl p-4 shadow-sm flex items-center gap-4">
+                                <div class="w-11 h-11 rounded-full bg-blue-500 text-white font-bold flex items-center justify-center flex-shrink-0">SM</div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="flex items-center gap-2">
+                                        <span class="font-bold text-sm text-gray-900 truncate">Sarah M.</span>
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-teal-50 text-[#14C0BB] rounded-md text-[10px] font-bold"><i class="fas fa-circle-check"></i> Vérifié</span>
+                                    </div>
+                                    <div class="text-[11px] text-gray-400"><span class="text-orange-400 font-bold">4.9 ★</span> · Intégratrice & SEO</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-black text-gray-900">24 000 DZD</div>
+                                    <div class="text-[11px] text-gray-400">3 jours</div>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-gray-400 text-center mt-1"><i class="fas fa-shield-halved mr-1 text-[#14C0BB]"></i>Comparez les notes, les délais et les tarifs en un coup d'œil.</p>
+                        </div>
+                    </div>
+
+                    <div class="hiw-panel" data-hiw-panel="3">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3">Étape 03 · Prestataire sélectionné</div>
+                        <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="relative">
+                                    <div class="w-14 h-14 rounded-full bg-[#14C0BB] text-white text-lg font-bold flex items-center justify-center">YK</div>
+                                    <div class="absolute -bottom-0.5 -right-0.5 w-5 h-5 bg-green-500 rounded-full border-2 border-white flex items-center justify-center text-white text-[9px]"><i class="fas fa-check"></i></div>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-bold text-gray-900">Yanis K.</div>
+                                    <div class="text-xs text-gray-400">Développeur web · <span class="text-orange-400 font-bold">4.9 ★</span></div>
+                                </div>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-green-50 text-green-600 border border-green-100 rounded-lg text-[11px] font-bold whitespace-nowrap"><i class="fas fa-circle-check"></i> Devis accepté</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3 bg-gray-50 rounded-xl">
+                                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-0.5">Montant</div>
+                                    <div class="text-sm font-black text-gray-900">22 000 DZD</div>
+                                </div>
+                                <div class="p-3 bg-gray-50 rounded-xl">
+                                    <div class="text-[10px] font-bold uppercase text-gray-400 mb-0.5">Livraison</div>
+                                    <div class="text-sm font-black text-gray-900">4 jours</div>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-[#14C0BB]/30 bg-[#14C0BB]/5 rounded-xl flex items-center gap-3 text-xs text-gray-700">
+                                <i class="far fa-calendar-check text-[#14C0BB] text-base"></i>
+                                <span><strong>Créneau confirmé :</strong> lundi 13 janv. · 10:00 (visio de lancement)</span>
+                            </div>
+                            <div class="w-full py-2.5 bg-teal-50 text-[#14C0BB] font-bold rounded-xl text-sm flex items-center justify-center gap-2 select-none">
+                                <i class="fas fa-comments"></i> Ouvrir la discussion
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hiw-panel" data-hiw-panel="4">
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3">Étape 04 · Prestation terminée</div>
+                        <div class="bg-white border border-gray-100 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="font-bold text-gray-900 text-sm">Site vitrine & SEO</div>
+                                <span class="inline-flex items-center gap-1 px-2.5 py-1 bg-gray-100 text-gray-700 border border-gray-200 rounded-lg text-[11px] font-bold whitespace-nowrap"><i class="fas fa-lock text-[9px]"></i> Clôturée • 22 000 DZD</span>
+                            </div>
+                            <div>
+                                <div class="text-[10px] font-bold uppercase text-gray-400 mb-2">Paiement</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 bg-yellow-50 text-yellow-700 border border-yellow-100 rounded-lg text-[11px] font-bold"><i class="fas fa-mobile-screen mr-1"></i>BaridiMob</span>
+                                    <span class="px-2.5 py-1 bg-blue-50 text-blue-600 border border-blue-100 rounded-lg text-[11px] font-bold"><i class="far fa-credit-card mr-1"></i>CIB</span>
+                                    <span class="px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-100 rounded-lg text-[11px] font-bold"><i class="fas fa-credit-card mr-1"></i>Edahabia</span>
+                                    <span class="px-2.5 py-1 bg-green-50 text-green-600 border border-green-100 rounded-lg text-[11px] font-bold"><i class="fas fa-money-bill-wave mr-1"></i>Espèces</span>
+                                </div>
+                            </div>
+                            <div class="p-4 bg-orange-50/60 border border-orange-100 rounded-xl">
+                                <div class="flex items-center justify-between mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-7 h-7 rounded-full bg-gray-800 text-white text-[10px] font-bold flex items-center justify-center">NB</div>
+                                        <span class="text-xs font-bold text-gray-800">Nadia B.</span>
+                                    </div>
+                                    <span class="text-sm font-black text-orange-500">5/5 ★</span>
+                                </div>
+                                <p class="text-xs text-gray-600 leading-relaxed">« Travail rapide et soigné, le site est en ligne et déjà bien référencé. Je recommande ! »</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center gap-2 mt-6">
+                    <span class="hiw-pill active" data-hiw-pill="1" onclick="window.selectHowItWorksStep(1)"></span>
+                    <span class="hiw-pill" data-hiw-pill="2" onclick="window.selectHowItWorksStep(2)"></span>
+                    <span class="hiw-pill" data-hiw-pill="3" onclick="window.selectHowItWorksStep(3)"></span>
+                    <span class="hiw-pill" data-hiw-pill="4" onclick="window.selectHowItWorksStep(4)"></span>
+                </div>
+            </div>
+
+            <div>
+                <span class="reveal-right inline-block text-xs font-bold tracking-widest uppercase mb-3 text-[#14C0BB]">Simple et rapide</span>
+                <h2 class="reveal-right text-3xl md:text-4xl font-black text-gray-900 mb-10">Comment ça marche</h2>
+                <div class="flex flex-col gap-3">
+                    <div class="reveal-right hiw-step active cursor-pointer flex items-start gap-5 p-4 rounded-2xl" data-hiw-step="1" onclick="window.selectHowItWorksStep(1)" style="transition-delay:.1s;"><div class="step-circle bg-[#E6F8F8] text-[#14C0BB]"><i class="fas fa-pen-to-square"></i><span class="step-num">01</span></div><div><h3 class="text-lg font-bold text-gray-900 mb-1">Décrivez votre besoin</h3><p class="text-sm text-gray-500">Fuite d'eau, prise à changer, site web à créer...</p></div><span class="hiw-dot"></span></div>
+                    <div class="reveal-right hiw-step cursor-pointer flex items-start gap-5 p-4 rounded-2xl" data-hiw-step="2" onclick="window.selectHowItWorksStep(2)" style="transition-delay:.2s;"><div class="step-circle bg-blue-50 text-blue-500"><i class="fas fa-users"></i><span class="step-num">02</span></div><div><h3 class="text-lg font-bold text-gray-900 mb-1">Recevez des devis</h3><p class="text-sm text-gray-500">Les pros disponibles vous envoient leurs propositions.</p></div><span class="hiw-dot"></span></div>
+                    <div class="reveal-right hiw-step cursor-pointer flex items-start gap-5 p-4 rounded-2xl" data-hiw-step="3" onclick="window.selectHowItWorksStep(3)" style="transition-delay:.3s;"><div class="step-circle bg-gray-100 text-gray-600"><i class="fas fa-handshake"></i><span class="step-num">03</span></div><div><h3 class="text-lg font-bold text-gray-900 mb-1">Choisissez votre pro</h3><p class="text-sm text-gray-500">Comparez avis, tarifs et disponibilités.</p></div><span class="hiw-dot"></span></div>
+                    <div class="reveal-right hiw-step cursor-pointer flex items-start gap-5 p-4 rounded-2xl" data-hiw-step="4" onclick="window.selectHowItWorksStep(4)" style="transition-delay:.4s;"><div class="step-circle bg-[#E6F8F8] text-[#0FA39E]"><i class="fas fa-rocket"></i><span class="step-num">04</span></div><div><h3 class="text-lg font-bold text-gray-900 mb-1">C'est fait</h3><p class="text-sm text-gray-500">Intervention réalisée, paiement sécurisé.</p></div><span class="hiw-dot"></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-20 relative bg-gray-900">
+    <div class="max-w-5xl mx-auto px-6">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="text-center p-8 rounded-2xl reveal bg-gray-800 border border-gray-700"><div class="stat-number">1624</div><div class="text-sm mt-2 font-medium text-gray-400">Pros inscrits</div></div>
+            <div class="text-center p-8 rounded-2xl reveal bg-gray-800 border border-gray-700" style="transition-delay:.08s;"><div class="stat-number">4258</div><div class="text-sm mt-2 font-medium text-gray-400">Missions réalisées</div></div>
+            <div class="text-center p-8 rounded-2xl reveal bg-gray-800 border border-gray-700" style="transition-delay:.16s;"><div class="stat-number">97</div><div class="text-sm mt-2 font-medium text-gray-400">% Satisfaction</div></div>
+            <div class="text-center p-8 rounded-2xl reveal bg-gray-800 border border-gray-700" style="transition-delay:.24s;"><div class="stat-number">100</div><div class="text-sm mt-2 font-medium text-gray-400">Villes couvertes</div></div>
+        </div>
+    </div>
+</section>
+
+
+<section id="temoignages" class="section-breath relative section-alt" data-ambient="reviews">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+            <div>
+                <span class="reveal-left inline-block text-xs font-bold tracking-widest uppercase mb-3 text-gray-500">Avis Clients</span>
+                <h2 class="reveal-left text-3xl md:text-4xl font-black text-gray-900">Ce qu'ils en disent</h2>
+            </div>
+
+            <button class="btn-secondary text-sm reveal-right flex items-center gap-2" style="padding: 10px 20px; border-radius: 10px;" onclick="window.showAllReviews()">
+                <i class="fas fa-comments text-[#14C0BB]"></i>
+                <span>Consulter tous les avis</span>
+            </button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="testimonialsGrid"></div>
+    </div>
+</section>
+
+<section class="py-20 bg-white border-t border-gray-50" id="contact">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="text-center mb-12">
+            <span class="text-xs font-bold text-teal-600 bg-teal-50 px-3 py-1 rounded-full uppercase tracking-wider">Support & FAQ</span>
+            <h2 class="text-3xl font-black text-gray-900 mt-3 mb-2">Une question ? Écrivez-nous</h2>
+            <p class="text-sm text-gray-500">Remplissez ce formulaire pour nous transmettre vos remarques, questions ou demandes d'assistance.</p>
+        </div>
+
+        <div class="bg-[#FBFBFB] border border-gray-100 rounded-3xl p-8 shadow-sm flex flex-col gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-400 uppercase block mb-1">Nom</label>
+                    <input type="text" id="contactNom" class="form-input w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#14C0BB]" placeholder="Votre nom">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-400 uppercase block mb-1">Prénom</label>
+                    <input type="text" id="contactPrenom" class="form-input w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#14C0BB]" placeholder="Votre prénom">
+                </div>
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-gray-400 uppercase block mb-1">Adresse Email</label>
+                <input type="email" id="contactEmail" class="form-input w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#14C0BB]" placeholder="exemple@email.com">
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-gray-400 uppercase block mb-1">Message / Question</label>
+                <textarea id="contactMessage" rows="5" class="form-input w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#14C0BB]" placeholder="Décrivez votre demande en détail..."></textarea>
+            </div>
+
+            <button type="button" onclick="window.handleContactSubmit()" class="btn-primary w-full py-3 bg-[#14C0BB] hover:bg-[#11a9a5] text-white font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+                <i class="fas fa-paper-plane text-xs"></i> <span>Envoyer mon message</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<footer class="bg-gray-900 text-gray-400">
+    <div class="max-w-7xl mx-auto px-6 py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-14">
+            <div class="lg:col-span-2">
+                <div class="nav-brand brand-sm mb-5"><span class="brand-badge" aria-hidden="true"><i class="fas fa-bolt"></i></span><span class="brand-word">Fix<span class="brand-accent">ly</span></span></div>
+                <p class="text-sm mb-6 max-w-xs text-gray-500">La plateforme qui connecte particuliers et professionnels de tous métiers en Algérie.</p>
+            </div>
+
+                </div>
+            <div><h4 class="font-bold text-sm mb-5 text-white uppercase tracking-wider">Légal</h4><div class="flex flex-col gap-3"><a class="hover:text-white cursor-pointer text-sm">Conditions générales</a><a class="hover:text-white cursor-pointer text-sm">Confidentialité</a><a class="hover:text-white cursor-pointer text-sm">Mentions légales</a></div></div>
+        </div>
+        <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-gray-600">2026 Fixly. Tous droits réservés.</p>
+         </div>
+    </div>
+</footer>
+
+
+<div class="toast" id="toast"><i class="fas fa-check-circle text-lg text-[#14C0BB]"></i><span class="text-sm font-medium text-gray-900" id="toastMessage">Action réussie</span></div>
+
+
+<div class="modal-overlay" id="modalOverlay" onclick="window.closeModal()"></div>
+<div class="modal-box" id="modalBox">
+    <div class="flex items-center justify-between mb-6 border-b border-gray-100 pb-3">
+        <h3 class="text-xl font-black text-gray-900" id="modalTitle">Titre</h3>
+        <button onclick="window.closeModal()" class="w-8 h-8 rounded-lg bg-gray-100 text-gray-500 hover:bg-gray-200 transition-colors flex items-center justify-center">
+            <i class="fas fa-xmark"></i>
+        </button>
+    </div>
+    <div id="modalContent"></div>
+</div>
+
+<div class="toast" id="toast" style="z-index: 200000;">
+    <i class="fas fa-check-circle text-lg text-[#14C0BB]"></i>
+    <span class="text-sm font-medium text-gray-900" id="toastMessage">Action réussie</span>
+</div>
+
+
+<div id="modalLireAvis" class="hidden fixed inset-0 z-[10000] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
+    <div class="bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl transform transition-transform scale-95" id="modalLireAvisContent">
+        <div class="flex justify-between items-center p-5 border-b border-gray-100 bg-gray-50/50">
+            <h3 class="font-bold text-gray-800 text-lg">Avis des clients</h3>
+            <button onclick="document.getElementById('modalLireAvis').classList.add('hidden')" class="text-gray-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+        <div id="listeAvisContainer" class="p-5 max-h-[60vh] overflow-y-auto flex flex-col gap-4">
+            <div class="text-center text-gray-400 py-8">Chargement des avis...</div>
+        </div>
+    </div>
+</div>
+
+<div id="modalEcrireAvis" class="hidden fixed inset-0 z-[10000] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity">
+    <div class="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+        <div class="flex justify-between items-center p-5 border-b border-gray-100">
+            <h3 class="font-bold text-gray-800 text-lg">Évaluer ce professionnel</h3>
+            <button onclick="document.getElementById('modalEcrireAvis').classList.add('hidden')" class="text-gray-400 hover:text-red-500 transition-colors w-8 h-8 flex items-center justify-center rounded-full hover:bg-red-50">
+                <i class="fas fa-times text-lg"></i>
+            </button>
+        </div>
+
+        <div class="p-6">
+            <p class="text-sm text-gray-500 text-center mb-4">Comment s'est passée votre intervention ?</p>
+
+            <div class="flex justify-center gap-2 mb-6" id="starRatingContainer">
+                <i class="fas fa-star text-3xl text-gray-300 cursor-pointer hover:text-orange-400 transition-colors" data-value="1"></i>
+                <i class="fas fa-star text-3xl text-gray-300 cursor-pointer hover:text-orange-400 transition-colors" data-value="2"></i>
+                <i class="fas fa-star text-3xl text-gray-300 cursor-pointer hover:text-orange-400 transition-colors" data-value="3"></i>
+                <i class="fas fa-star text-3xl text-gray-300 cursor-pointer hover:text-orange-400 transition-colors" data-value="4"></i>
+                <i class="fas fa-star text-3xl text-gray-300 cursor-pointer hover:text-orange-400 transition-colors" data-value="5"></i>
+            </div>
+
+            <input type="hidden" id="noteFinale" value="0">
+            <input type="hidden" id="avisProId" value="">
+
+            <div class="mb-5">
+                <label class="text-xs font-bold text-gray-400 uppercase block mb-2">Votre commentaire (optionnel)</label>
+                <textarea id="avisCommentaire" rows="4" class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#14C0BB] focus:bg-white transition-colors" placeholder="Partagez votre expérience avec la communauté..."></textarea>
+            </div>
+
+            <button onclick="window.validerEnvoiAvis()" class="w-full py-3 bg-[#14C0BB] hover:bg-[#11a9a5] text-white font-bold rounded-xl transition-all shadow-sm flex items-center justify-center gap-2">
+                <span>Publier mon avis</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="service-page" id="servicePage"></div>
+
+</body>
+</html>
